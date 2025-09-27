@@ -85,10 +85,6 @@
                                                class="btn btn-sm btn-primary" title="Setări">
                                                 <i class="fas fa-cog"></i>
                                             </a>
-                                <a href="{{ route('cabinet.users') }}?cabinet_id={{ $cabinet->id }}" 
-                                   class="btn btn-sm btn-info" title="Psihologi">
-                                    <i class="fas fa-user-md"></i>
-                                </a>
                                         </div>
                                     </td>
                                 </tr>

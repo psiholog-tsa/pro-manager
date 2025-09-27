@@ -106,27 +106,30 @@ specialitatea, timbre
 Conform prompt-ului `Master_and_P1-P13_prompts.txt`, următorii pași sunt:
 
 #### **P1 - Setup Modules + Autoload (IDEMPOTENT)**
-- [ ] Script `/bootstrap_modules.php` pentru crearea automată a modulelor
-- [ ] Patching `/composer.json` pentru autoload PSR-4
-- [ ] Generarea structurii complete a tuturor modulelor
+- [x] ✅ **COMPLETAT** - Script `/bootstrap_modules.php` pentru crearea automată a modulelor
+- [x] ✅ **COMPLETAT** - Patching `/composer.json` pentru autoload PSR-4
+- [x] ✅ **COMPLETAT** - Generarea structurii complete a tuturor modulelor
 
 #### **P2 - Roles & Permissions (SPATIE) + Seeder**
-- [ ] Actualizare `composer.json` cu `spatie/laravel-permission`
-- [ ] Migrații și seeder pentru roluri și permisiuni
-- [ ] Gate::before pentru SuperAdmin
+- [x] ✅ **COMPLETAT** - Actualizare `composer.json` cu `spatie/laravel-permission`
+- [x] ✅ **COMPLETAT** - Migrații și seeder pentru roluri și permisiuni
+- [x] ✅ **COMPLETAT** - Gate::before pentru SuperAdmin
 
-#### **P3 - Settings + Numbering**
-- [ ] Modulul Settings cu configurații utilizator
-- [ ] Modulul Numbering cu sistemul de numerotare documente
-- [ ] Service `NextDocumentNumberService` cu tranzacții
+#### **P3 - Settings + Numbering** 🟡 **ÎN PROGRES**
+- [x] ✅ **COMPLETAT** - Structura modulelor Settings și Numbering
+- [ ] **URMĂTORUL PAS** - Migrația `user_settings_table` pentru configurații utilizator
+- [ ] **URMĂTORUL PAS** - Migrația `user_document_settings_table` pentru setări numerotare
+- [ ] **URMĂTORUL PAS** - Migrația `user_document_counters_table` pentru contoare numerotare
+- [ ] **URMĂTORUL PAS** - Service `NextDocumentNumberService` cu tranzacții și `SELECT ... FOR UPDATE`
 
 #### **P4 - Clients (DOAR PERSOANE)**
 - [x] ✅ **COMPLETAT** - Modulul Clients cu validare CNP avansată
 
-#### **P5 - AvizeWorkSec (PMO + SN)**
-- [ ] Migrația finală cu structura corectă
-- [ ] Model, Controller, Form Request
-- [ ] Rute și Blade views complete
+#### **P5 - AvizeWorkSec (PMO + SN)** 🟡 **ÎN PROGRES**
+- [x] ✅ **COMPLETAT** - Structura modulului cu fișiere de bază
+- [ ] **URMĂTORUL PAS** - Migrația finală cu structura corectă conform prompt-ului P5
+- [ ] **URMĂTORUL PAS** - Model, Controller, Form Request complet implementate
+- [ ] **URMĂTORUL PAS** - Rute și Blade views complete cu formularul exact
 
 #### **P6-P13 - Restul Modulelor**
 - [ ] AvizeTransport (PT), AvizeSigurantaTransporturilor (ST)
@@ -143,25 +146,23 @@ Conform prompt-ului `Master_and_P1-P13_prompts.txt`, următorii pași sunt:
 
 ## 🎯 **PAȘI IMEDIATI (pentru următoarea sesiune)**
 
-### 1. **Curățarea Structurii Bazei de Date**
-- [ ] Elimină câmpurile redundante din `avize_work_sec`
-- [ ] Păstrează doar câmpurile relevante pentru aviz
-- [ ] Actualizează modelul și request-urile
+### **Opțiunea 1: P3 - Settings + Numbering (RECOMANDAT)**
+- [ ] Migrația `user_settings_table` pentru configurații utilizator
+- [ ] Migrația `user_document_settings_table` pentru setări numerotare  
+- [ ] Migrația `user_document_counters_table` pentru contoare numerotare
+- [ ] Service `NextDocumentNumberService` cu tranzacții și `SELECT ... FOR UPDATE`
+- [ ] Controller, Form Request, Routes și Blade pentru Settings
+- [ ] Testarea sistemului de numerotare
 
-### 2. **Actualizarea Formularului Create**
-- [ ] Implementează formularul exact ca în imaginea furnizată
-- [ ] Secțiuni: "Date Client și Aviz", "Evaluare și Specialitate", "Concluzii Detaliate", "Detalii Contract"
-- [ ] Validări corecte pentru toate câmpurile
+### **Opțiunea 2: P5 - AvizeWorkSec Complet**
+- [ ] Migrația finală cu structura corectă conform prompt-ului P5
+- [ ] Model, Controller, Form Request complet implementate
+- [ ] Rute și Blade views complete cu formularul exact
+- [ ] Integrarea cu sistemul de numerotare (când va fi gata P3)
+- [ ] Generarea PDF pentru aviz
 
-### 3. **Integrarea cu Tabelele Existente**
-- [ ] Preluare date client din tabela `clients`
-- [ ] Preluare date cabinet din tabela `cabinets`
-- [ ] Preluare date psiholog din tabela `users`
-
-### 4. **Generarea PDF pentru Aviz**
-- [ ] Template PDF care să arate exact ca avizul din imagine
-- [ ] Integrare date din toate tabelele
-- [ ] Layout profesional cu antet cabinet, semnături, etc.
+### **Recomandare:**
+Începe cu **P3 - Settings + Numbering** pentru a avea sistemul de numerotare documente funcțional, apoi continuă cu **P5 - AvizeWorkSec** care va folosi acest sistem.
 
 ---
 

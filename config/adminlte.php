@@ -331,11 +331,15 @@ return [
             'can' => 'SuperAdmin',
         ],
 
-        // Gestionare Cabinet (doar pentru Owner și SuperAdmin)
+        // Gestionare Cabinet (doar pentru Owner - nu pentru SuperAdmin)
         [
             'text' => 'Cabinet',
             'icon' => 'fas fa-fw fa-building',
-            'can' => ['cabinet.manage', 'SuperAdmin'],
+            'can' => function() {
+                return auth()->check() && 
+                       auth()->user()->hasPermissionTo('cabinet.manage') && 
+                       !auth()->user()->hasRole('SuperAdmin');
+            },
             'submenu' => [
                 [
                     'text' => 'Setări Cabinet',
@@ -346,7 +350,11 @@ return [
                     'text' => 'Psihologi Cabinet',
                     'url' => '/cabinet/users',
                     'icon' => 'fas fa-fw fa-user-md',
-                    'can' => ['users.manage', 'SuperAdmin'],
+                    'can' => function() {
+                        return auth()->check() && 
+                               auth()->user()->hasPermissionTo('users.manage') && 
+                               !auth()->user()->hasRole('SuperAdmin');
+                    },
                 ],
             ],
         ],
