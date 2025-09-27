@@ -1,0 +1,13 @@
+{
+    "name": "GDPR",
+    "alias": "gdpr",
+    "description": "Modulul GDPR al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\GDPR\\Providers\\GDPRServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

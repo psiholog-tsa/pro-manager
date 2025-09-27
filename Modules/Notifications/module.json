@@ -1,0 +1,13 @@
+{
+    "name": "Notifications",
+    "alias": "notifications",
+    "description": "Modulul Notifications al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Notifications\\Providers\\NotificationsServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

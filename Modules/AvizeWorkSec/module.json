@@ -1,0 +1,13 @@
+{
+    "name": "AvizeWorkSec",
+    "alias": "avizeworksec",
+    "description": "Modulul AvizeWorkSec al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AvizeWorkSec\\Providers\\AvizeWorkSecServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

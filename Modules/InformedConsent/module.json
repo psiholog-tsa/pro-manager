@@ -1,0 +1,13 @@
+{
+    "name": "InformedConsent",
+    "alias": "informedconsent",
+    "description": "Modulul InformedConsent al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\InformedConsent\\Providers\\InformedConsentServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

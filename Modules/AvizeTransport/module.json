@@ -1,0 +1,13 @@
+{
+    "name": "AvizeTransport",
+    "alias": "avizetransport",
+    "description": "Modulul AvizeTransport al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AvizeTransport\\Providers\\AvizeTransportServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

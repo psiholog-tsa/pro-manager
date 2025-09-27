@@ -1,0 +1,13 @@
+{
+    "name": "Numbering",
+    "alias": "numbering",
+    "description": "Modulul Numbering al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Numbering\\Providers\\NumberingServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

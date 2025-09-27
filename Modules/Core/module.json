@@ -1,0 +1,13 @@
+{
+    "name": "Core",
+    "alias": "core",
+    "description": "Modulul Core al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Core\\Providers\\CoreServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

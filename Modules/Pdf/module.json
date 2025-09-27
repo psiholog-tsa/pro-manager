@@ -1,0 +1,13 @@
+{
+    "name": "Pdf",
+    "alias": "pdf",
+    "description": "Modulul Pdf al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Pdf\\Providers\\PdfServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

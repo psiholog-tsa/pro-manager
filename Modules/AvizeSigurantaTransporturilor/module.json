@@ -1,0 +1,13 @@
+{
+    "name": "AvizeSigurantaTransporturilor",
+    "alias": "avizesigurantatransporturilor",
+    "description": "Modulul AvizeSigurantaTransporturilor al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\AvizeSigurantaTransporturilor\\Providers\\AvizeSigurantaTransporturilorServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

@@ -1,0 +1,13 @@
+{
+    "name": "Cabinets",
+    "alias": "cabinets",
+    "description": "Modulul pentru gestionarea cabinetelor de psihologie.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Cabinets\\Providers\\CabinetsServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}

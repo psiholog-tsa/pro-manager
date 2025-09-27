@@ -1,0 +1,13 @@
+{
+    "name": "Registers",
+    "alias": "registers",
+    "description": "Modulul Registers al platformei SaaS.",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Registers\\Providers\\RegistersServiceProvider"
+    ],
+    "aliases": [],
+    "files": [],
+    "requires": []
+}
