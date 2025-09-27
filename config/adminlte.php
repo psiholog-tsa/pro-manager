@@ -331,15 +331,11 @@ return [
             'can' => 'SuperAdmin',
         ],
 
-        // Gestionare Cabinet (doar pentru Owner - nu pentru SuperAdmin)
+        // Gestionare Cabinet
         [
             'text' => 'Cabinet',
             'icon' => 'fas fa-fw fa-building',
-            'can' => function() {
-                return auth()->check() && 
-                       auth()->user()->hasPermissionTo('cabinet.manage') && 
-                       !auth()->user()->hasRole('SuperAdmin');
-            },
+            'can' => 'cabinet.manage',
             'submenu' => [
                 [
                     'text' => 'Setări Cabinet',
@@ -350,11 +346,7 @@ return [
                     'text' => 'Psihologi Cabinet',
                     'url' => '/cabinet/users',
                     'icon' => 'fas fa-fw fa-user-md',
-                    'can' => function() {
-                        return auth()->check() && 
-                               auth()->user()->hasPermissionTo('users.manage') && 
-                               !auth()->user()->hasRole('SuperAdmin');
-                    },
+                    'can' => 'users.manage',
                 ],
             ],
         ],
@@ -363,7 +355,7 @@ return [
         [
             'text' => 'Clienți',
             'icon' => 'fas fa-fw fa-user-friends',
-            'can' => ['patients.view', 'SuperAdmin'],
+            'can' => 'patients.view',
             'submenu' => [
                 [
                     'text' => 'Lista Clienți',
@@ -374,7 +366,7 @@ return [
                     'text' => 'Adaugă Client',
                     'url' => '/clients/create',
                     'icon' => 'fas fa-fw fa-plus',
-                    'can' => ['patients.create', 'SuperAdmin'],
+                    'can' => 'patients.create',
                 ],
             ],
         ],
@@ -383,7 +375,7 @@ return [
         [
             'text' => 'Documente',
             'icon' => 'fas fa-fw fa-file-alt',
-            'can' => ['documents.issue', 'SuperAdmin'],
+            'can' => 'documents.issue',
             'submenu' => [
                 [
                     'text' => 'Avize PMO/SN',
