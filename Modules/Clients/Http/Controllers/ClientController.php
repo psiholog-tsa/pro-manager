@@ -159,4 +159,47 @@ class ClientController extends Controller
         
         return $this->exportToExcel($clients, $filename, ClientsExport::class);
     }
+
+    /**
+     * Verifică CNP-ul în timp real
+     */
+    public function checkCnp(Request $request)
+    {
+        $request->validate([
+            'cnp' => 'required|string|size:13',
+            'client_id' => 'nullable|integer' // Pentru editare - exclude clientul curent
+        ]);
+
+        $user = auth()->user();
+        $cabinetId = $user->cabinet_id;
+        $cnp = $request->cnp;
+        $clientId = $request->client_id; // Pentru editare
+
+        // Verifică dacă CNP-ul există deja în cabinetul curent
+        $query = Client::where('cabinet_id', $cabinetId);
+        
+        // Pentru editare, exclude clientul curent
+        if ($clientId) {
+            $query->where('id', '!=', $clientId);
+        }
+
+        $existingClient = $query->get()
+            ->filter(function ($client) use ($cnp) {
+                return $client->cnp === $cnp;
+            })
+            ->first();
+
+        if ($existingClient) {
+            return response()->json([
+                'exists' => true,
+                'message' => 'Un client cu acest CNP există deja în cabinetul curent.',
+                'client_name' => $existingClient->first_name . ' ' . $existingClient->last_name
+            ], 200);
+        }
+
+        return response()->json([
+            'exists' => false,
+            'message' => 'CNP disponibil pentru acest cabinet.'
+        ], 200);
+    }
 }
