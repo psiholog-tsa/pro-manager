@@ -41,8 +41,21 @@
         </div>
 
         <div class="card-body">
-            @if(auth()->user()->hasRole('SuperAdmin'))
-                <!-- Tabel pentru SuperAdmin - toate cabinetele -->
+            @if(auth()->user()->role === 'superadmin')
+                {{-- Căutare live --}}
+                @include('components.search-box', [
+                    'searchId' => 'cabinets-search',
+                    'placeholder' => 'Caută după nume cabinet, CUI, email...',
+                    'tableId' => 'cabinets-table-container',
+                    'resultsId' => 'cabinets-search-results'
+                ])
+
+                {{-- Container pentru tabel cu rezultate --}}
+                <div id="cabinets-table-container">
+                    @include('cabinets::partials.table', ['cabinets' => $cabinets])
+                </div>
+            @elseif(auth()->user()->hasRole('SuperAdmin'))
+                <!-- Tabel pentru SuperAdmin - toate cabinetele (cod vechi) -->
                 <div class="table-responsive">
                     <table class="table table-bordered table-striped">
                         <thead>

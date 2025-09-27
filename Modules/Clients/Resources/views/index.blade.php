@@ -32,50 +32,18 @@
                 <div class="alert alert-success">{{ session('success') }}</div>
             @endif
 
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>Nume Complet</th>
-                        <th>CNP</th>
-                        <th>Telefon</th>
-                        <th>Email</th>
-                        <th>Localitate</th>
-                        @if(auth()->user()->hasRole('SuperAdmin'))
-                            <th>Cabinet</th>
-                            <th>Psiholog</th>
-                        @endif
-                        <th>Acțiuni</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($clients as $client)
-                        <tr>
-                            <td>{{ $client->first_name }} {{ $client->last_name }}</td>
-                            <td>{{ $client->masked_cnp }}</td>
-                            <td>{{ $client->phone }}</td>
-                            <td>{{ $client->email }}</td>
-                            <td>{{ $client->locality }}</td>
-                            @if(auth()->user()->hasRole('SuperAdmin'))
-                                <td>
-                                    <span class="badge badge-info">{{ $client->cabinet->name ?? 'N/A' }}</span>
-                                </td>
-                                <td>
-                                    {{ $client->creator->name ?? 'N/A' }}
-                                </td>
-                            @endif
-                            <td>
-                                <a href="{{ route('clients.edit', $client) }}" class="btn btn-xs btn-default"><i class="fas fa-edit"></i> Edit</a>
-                                {{-- Formular stergere va fi adaugat mai tarziu --}}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="{{ auth()->user()->hasRole('SuperAdmin') ? '8' : '6' }}" class="text-center">Nu există clienți înregistrați.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-            {{ $clients->links() }}
+            {{-- Căutare live --}}
+            @include('components.search-box', [
+                'searchId' => 'clients-search',
+                'placeholder' => 'Caută după nume, telefon, email, localitate...',
+                'tableId' => 'clients-table-container',
+                'resultsId' => 'clients-search-results'
+            ])
+
+            {{-- Container pentru tabel cu rezultate --}}
+            <div id="clients-table-container">
+                @include('clients::partials.table', ['clients' => $clients])
+            </div>
         </div>
     </div>
 @stop

@@ -52,6 +52,14 @@ class AvizeWorkSecController extends Controller
         }
 
         $avize = $query->orderBy('dataaviz', 'desc')->paginate(15);
+        $avize->appends($request->query());
+
+        // Pentru AJAX, returnează container-ul complet cu ID-ul
+        if ($request->ajax()) {
+            return '<div id="avize-table-container">' . 
+                   view('avizeworksec::partials.table', compact('avize'))->render() . 
+                   '</div>';
+        }
 
         return view('avizeworksec::index', compact('avize'));
     }

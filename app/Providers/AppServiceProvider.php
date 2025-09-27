@@ -23,11 +23,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // 1. Logica pentru SuperAdmin (P2)
-        Gate::before(function (User $user, string $ability) {
-            if ($user->hasRole('SuperAdmin')) {
-                return true;
-            }
+        // 1. Gate-uri pentru controlul meniurilor pe baza rolurilor
+        Gate::define('menu.superadmin', function (User $user) {
+            return $user->role === 'superadmin';
+        });
+        
+        Gate::define('menu.cabinet_staff', function (User $user) {
+            return in_array($user->role, ['owner', 'psiholog']);
         });
 
         // 2. Implementarea Global Scope pentru Multitenancy

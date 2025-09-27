@@ -31,16 +31,21 @@
         </div>
         
         <div class="card-body">
-            <!-- Filtre -->
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <form method="GET" action="{{ route('avizeworksec.index') }}" class="d-flex">
-                        <input type="text" name="search" class="form-control" placeholder="Caută după angajat, companie, serie..." value="{{ request('search') }}">
-                        <button type="submit" class="btn btn-outline-secondary ml-2">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </form>
-                </div>
+            {{-- Căutare live --}}
+            @include('components.search-box', [
+                'searchId' => 'avize-search',
+                'placeholder' => 'Caută după număr aviz, contract, specialitate...',
+                'tableId' => 'avize-table-container',
+                'resultsId' => 'avize-search-results'
+            ])
+
+            {{-- Container pentru tabel cu rezultate --}}
+            <div id="avize-table-container">
+                @include('avizeworksec::partials.table', ['avize' => $avize])
+            </div>
+        </div>
+    </div>
+@stop
                 <div class="col-md-3">
                     <select name="status" class="form-control" onchange="this.form.submit()">
                         <option value="">Toate statusurile</option>

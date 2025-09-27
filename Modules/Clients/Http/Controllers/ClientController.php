@@ -19,25 +19,48 @@ class ClientController extends Controller
     }
 
     /**
-     * Afiseaza lista clientilor.
+     * Afiseaza lista clientilor cu căutare și paginare.
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Filtrează clienții după cabinet_id al utilizatorului autentificat
         $user = auth()->user();
         $query = Client::query();
         
-        // SuperAdmin poate vedea toți clienții, alții doar din cabinetul lor
-        if (!$user->hasRole('SuperAdmin')) {
+        // Filtrare pe cabinet
+        if ($user->role !== 'superadmin') {
             $query->where('cabinet_id', $user->cabinet_id);
         }
         
-        // Pentru SuperAdmin, încarcă relațiile pentru afișare
-        if ($user->hasRole('SuperAdmin')) {
+        // Încarcă relațiile
+        if ($user->role === 'superadmin') {
             $query->with(['cabinet', 'creator']);
+        } else {
+            $query->with(['creator']);
         }
         
-        $clients = $query->orderBy('last_name')->paginate(20);
+        // Căutare
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                  ->orWhere('last_name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%")
+                  ->orWhere('locality', 'like', "%{$search}%")
+                  ->orWhere('county', 'like', "%{$search}%");
+            });
+        }
+        
+        $clients = $query->orderBy('last_name')->paginate(15);
+        $clients->appends($request->query());
+        
+        // Pentru AJAX, returnează container-ul complet cu ID-ul
+        if ($request->ajax()) {
+            return '<div id="clients-table-container">' . 
+                   view('clients::partials.table', compact('clients'))->render() . 
+                   '</div>';
+        }
+        
         return view('clients::index', compact('clients'));
     }
 
@@ -76,7 +99,7 @@ class ClientController extends Controller
         $user = auth()->user();
         
         // Verifică accesul la client
-        if (!$user->hasRole('SuperAdmin') && $client->cabinet_id !== $user->cabinet_id) {
+        if ($user->role !== 'superadmin' && $client->cabinet_id !== $user->cabinet_id) {
             abort(403, 'Nu aveți acces la acest client.');
         }
         
@@ -91,7 +114,7 @@ class ClientController extends Controller
         $user = auth()->user();
         
         // Verifică accesul la client
-        if (!$user->hasRole('SuperAdmin') && $client->cabinet_id !== $user->cabinet_id) {
+        if ($user->role !== 'superadmin' && $client->cabinet_id !== $user->cabinet_id) {
             abort(403, 'Nu aveți acces la acest client.');
         }
         
@@ -100,14 +123,31 @@ class ClientController extends Controller
     }
 
     /**
-     * Sterge clientul.
+     * Afișează detaliile unui client.
+     */
+    public function show(Client $client)
+    {
+        $user = auth()->user();
+        
+        // Verifică accesul la client
+        if ($user->role !== 'superadmin' && $client->cabinet_id !== $user->cabinet_id) {
+            abort(403, 'Nu aveți acces la acest client.');
+        }
+        
+        $client->load(['cabinet', 'creator']);
+        
+        return view('clients::show', compact('client'));
+    }
+
+    /**
+     * Șterge clientul.
      */
     public function destroy(Client $client)
     {
         $user = auth()->user();
         
         // Verifică accesul la client
-        if (!$user->hasRole('SuperAdmin') && $client->cabinet_id !== $user->cabinet_id) {
+        if ($user->role !== 'superadmin' && $client->cabinet_id !== $user->cabinet_id) {
             abort(403, 'Nu aveți acces la acest client.');
         }
         
@@ -123,7 +163,7 @@ class ClientController extends Controller
         $user = auth()->user();
         $query = Client::query()->with(['cabinet', 'creator']);
         
-        if (!$user->hasRole('SuperAdmin')) {
+        if ($user->role !== 'superadmin') {
             $query->where('cabinet_id', $user->cabinet_id);
         }
         
@@ -132,7 +172,7 @@ class ClientController extends Controller
         $filename = 'Raport_Clienti';
         $title = 'Raport Clienți';
         
-        if ($user->hasRole('SuperAdmin')) {
+        if ($user->role === 'superadmin') {
             $title .= ' - Toate Cabinetele';
         } else {
             $title .= ' - ' . ($user->cabinet->name ?? 'Cabinet');
@@ -149,7 +189,7 @@ class ClientController extends Controller
         $user = auth()->user();
         $query = Client::query()->with(['cabinet', 'creator']);
         
-        if (!$user->hasRole('SuperAdmin')) {
+        if ($user->role !== 'superadmin') {
             $query->where('cabinet_id', $user->cabinet_id);
         }
         

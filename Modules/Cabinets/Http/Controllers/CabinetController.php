@@ -18,31 +18,43 @@ class CabinetController extends Controller
     }
 
     /**
-     * Afișează lista cabinetelor.
+     * Afișează lista cabinetelor cu căutare și paginare.
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         
-        // SuperAdmin vede toate cabinetele, alții doar cabinetul lor
-        if ($user->hasRole('SuperAdmin')) {
-            $cabinets = Cabinet::with(['users' => function($query) {
-                $query->with('roles');
-            }])->paginate(20);
-        } else {
-            // Owner și Psiholog văd doar cabinetul lor
-            $cabinet = $user->cabinet;
-            if (!$cabinet) {
-                abort(404, 'Cabinetul nu a fost găsit.');
-            }
-            $cabinets = collect([$cabinet])->map(function($cabinet) {
-                $cabinet->load(['users' => function($query) {
-                    $query->with('roles');
-                }]);
-                return $cabinet;
+        // Doar SuperAdmin poate vedea lista de cabinete
+        if ($user->role !== 'superadmin') {
+            abort(403, 'Nu aveți permisiunea să accesați această pagină.');
+        }
+        
+        $query = Cabinet::with(['users' => function($q) {
+            $q->with('roles');
+        }]);
+        
+        // Căutare
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('issuer_name', 'like', "%{$search}%")
+                  ->orWhere('issuer_email', 'like', "%{$search}%")
+                  ->orWhere('issuer_tax_id', 'like', "%{$search}%")
+                  ->orWhere('issuer_reg_code', 'like', "%{$search}%");
             });
         }
-
+        
+        $cabinets = $query->orderBy('name')->paginate(15);
+        $cabinets->appends($request->query());
+        
+        // Pentru AJAX, returnează container-ul complet cu ID-ul
+        if ($request->ajax()) {
+            return '<div id="cabinets-table-container">' . 
+                   view('cabinets::partials.table', compact('cabinets'))->render() . 
+                   '</div>';
+        }
+        
         return view('cabinets::index', compact('cabinets'));
     }
 
@@ -118,6 +130,86 @@ class CabinetController extends Controller
         $owner->assignRole('Owner');
 
         return redirect()->route('cabinets.index')->with('success', 'Cabinetul "' . $cabinet->name . '" a fost creat cu succes! Owner-ul "' . $owner->name . '" a fost adăugat.');
+    }
+
+    /**
+     * Afișează detaliile unui cabinet (doar pentru SuperAdmin).
+     */
+    public function show(Cabinet $cabinet)
+    {
+        $user = auth()->user();
+        
+        if ($user->role !== 'superadmin') {
+            abort(403, 'Nu aveți permisiunea să vedeți acest cabinet.');
+        }
+
+        $cabinet->load(['users' => function($q) {
+            $q->with('roles');
+        }]);
+
+        return view('cabinets::show', compact('cabinet'));
+    }
+
+    /**
+     * Afișează formularul de editare cabinet (doar pentru SuperAdmin).
+     */
+    public function edit(Cabinet $cabinet)
+    {
+        $user = auth()->user();
+        
+        if ($user->role !== 'superadmin') {
+            abort(403, 'Nu aveți permisiunea să editați acest cabinet.');
+        }
+
+        return view('cabinets::edit', compact('cabinet'));
+    }
+
+    /**
+     * Actualizează un cabinet (doar pentru SuperAdmin).
+     */
+    public function update(Request $request, Cabinet $cabinet)
+    {
+        $user = auth()->user();
+        
+        if ($user->role !== 'superadmin') {
+            abort(403, 'Nu aveți permisiunea să actualizați acest cabinet.');
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|max:255|unique:cabinets,name,' . $cabinet->id,
+            'status' => 'required|in:active,inactive',
+            'issuer_name' => 'nullable|string|max:255',
+            'issuer_address' => 'nullable|string',
+            'issuer_email' => 'nullable|email|max:255',
+            'issuer_phone' => 'nullable|string|max:20',
+            'issuer_tax_id' => 'nullable|string|max:50',
+            'issuer_reg_code' => 'nullable|string|max:50',
+            'issuer_iban' => 'nullable|string|max:50',
+            'issuer_bank' => 'nullable|string|max:255',
+            'default_aviz_series' => 'nullable|string|max:20',
+            'default_stamp_series' => 'nullable|string|max:20',
+        ]);
+
+        $cabinet->update($data);
+
+        return redirect()->route('cabinets.index')->with('success', 'Cabinetul "' . $cabinet->name . '" a fost actualizat cu succes!');
+    }
+
+    /**
+     * Șterge un cabinet (doar pentru SuperAdmin).
+     */
+    public function destroy(Cabinet $cabinet)
+    {
+        $user = auth()->user();
+        
+        if ($user->role !== 'superadmin') {
+            abort(403, 'Nu aveți permisiunea să ștergeți acest cabinet.');
+        }
+
+        $cabinetName = $cabinet->name;
+        $cabinet->delete();
+
+        return redirect()->route('cabinets.index')->with('success', 'Cabinetul "' . $cabinetName . '" a fost șters cu succes!');
     }
 
     /**

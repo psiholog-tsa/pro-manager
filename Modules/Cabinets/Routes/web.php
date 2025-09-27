@@ -8,6 +8,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/cabinets', [CabinetController::class, 'index'])->name('cabinets.index');
     Route::get('/cabinets/create', [CabinetController::class, 'create'])->name('cabinets.create');
     Route::post('/cabinets', [CabinetController::class, 'store'])->name('cabinets.store');
+    Route::get('/cabinets/{cabinet}', [CabinetController::class, 'show'])->name('cabinets.show');
+    Route::get('/cabinets/{cabinet}/edit', [CabinetController::class, 'edit'])->name('cabinets.edit');
+    Route::put('/cabinets/{cabinet}', [CabinetController::class, 'update'])->name('cabinets.update');
+    Route::delete('/cabinets/{cabinet}', [CabinetController::class, 'destroy'])->name('cabinets.destroy');
     
     // Rute pentru gestionarea cabinetului
     Route::prefix('cabinet')->name('cabinet.')->group(function () {

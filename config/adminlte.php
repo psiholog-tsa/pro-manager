@@ -316,7 +316,7 @@ return [
             'text' => 'search',
         ],
         
-        // Dashboard
+        // Dashboard - pentru toți
         [
             'text' => 'Dashboard',
             'url' => '/dashboard',
@@ -328,14 +328,14 @@ return [
             'text' => 'Cabinete',
             'url' => '/cabinets',
             'icon' => 'fas fa-fw fa-building',
-            'can' => 'SuperAdmin',
+            'can' => 'menu.superadmin',
         ],
 
-        // Gestionare Cabinet
+        // Cabinet (doar pentru Owner și Psiholog)
         [
             'text' => 'Cabinet',
             'icon' => 'fas fa-fw fa-building',
-            'can' => 'cabinet.manage',
+            'can' => 'menu.cabinet_staff',
             'submenu' => [
                 [
                     'text' => 'Setări Cabinet',
@@ -346,16 +346,18 @@ return [
                     'text' => 'Psihologi Cabinet',
                     'url' => '/cabinet/users',
                     'icon' => 'fas fa-fw fa-user-md',
-                    'can' => 'users.manage',
+                    'can' => function() {
+                        return auth()->check() && auth()->user()->role === 'owner';
+                    },
                 ],
             ],
         ],
 
-        // Clienți
+        // Clienți (doar pentru Owner și Psiholog)
         [
             'text' => 'Clienți',
             'icon' => 'fas fa-fw fa-user-friends',
-            'can' => 'patients.view',
+            'can' => 'menu.cabinet_staff',
             'submenu' => [
                 [
                     'text' => 'Lista Clienți',
@@ -366,16 +368,15 @@ return [
                     'text' => 'Adaugă Client',
                     'url' => '/clients/create',
                     'icon' => 'fas fa-fw fa-plus',
-                    'can' => 'patients.create',
                 ],
             ],
         ],
 
-        // Documente (pentru viitor)
+        // Documente (doar pentru Owner și Psiholog)
         [
             'text' => 'Documente',
             'icon' => 'fas fa-fw fa-file-alt',
-            'can' => 'documents.issue',
+            'can' => 'menu.cabinet_staff',
             'submenu' => [
                 [
                     'text' => 'Avize PMO/SN',
@@ -400,11 +401,11 @@ return [
             ],
         ],
 
-        // Rapoarte (pentru viitor)
+        // Rapoarte (doar pentru Owner și Psiholog)
         [
             'text' => 'Rapoarte',
             'icon' => 'fas fa-fw fa-chart-bar',
-            'can' => ['reports.generate_own', 'SuperAdmin'],
+            'can' => 'menu.cabinet_staff',
             'submenu' => [
                 [
                     'text' => 'Rapoarte Cabinet',
@@ -419,7 +420,7 @@ return [
             ],
         ],
 
-        // Setări utilizator
+        // Setări utilizator - pentru toți
         ['header' => 'Setări'],
     ],
 
